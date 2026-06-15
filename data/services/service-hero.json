@@ -1,0 +1,16 @@
+{
+  "service-hero": {
+    "service_name": "Agentic AI",
+    "title_quote": "Build agents and copilots that move the needle",
+    "description": "Reimagine your operations with custom solutions where AI agents for business automate workflows, connect tools, and deliver measurable efficiency while optimizing costs.",
+    "client_tag": "OUR CLIENTS",
+    "clients": [
+      "GreenGro Biologicals",
+      "VISION INVEST",
+      "CCOF",
+      "canvs",
+      "NAW (National Association of Wholesaler-Distributors)",
+      "SLAVA BLAZER PHOTOGRAPHY"
+    ]
+  }
+}

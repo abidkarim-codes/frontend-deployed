@@ -1,0 +1,14 @@
+import SiteHeaderModern from "@/components/common/SiteHeaderModern";
+
+export default function ContactLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <SiteHeaderModern mode="light" />
+      {children}
+    </>
+  );
+}
