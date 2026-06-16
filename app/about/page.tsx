@@ -12,14 +12,28 @@ export default function AboutHero() {
     <section className="relative overflow-hidden bg-white pt-20 md:pt-32 pb-16 flex flex-col items-center w-full">
       
       {/* --- BACKGROUND GLOWS --- */}
-      {/* Adjusted positioning to stay anchored to the top text area */}
-      <div className="absolute top-0 inset-x-0 h-[600px] flex items-center justify-center pointer-events-none z-0">
-        <div className="w-[700px] h-[700px] rounded-full bg-purple-600/15 blur-[150px]" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1400px] h-[700px] pointer-events-none overflow-hidden z-0">
+        <svg 
+          className="absolute -top-10 left-1/2 -translate-x-1/2 w-[1200px] h-[700px] opacity-80 blur-[40px]" 
+          viewBox="0 0 1200 700" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path 
+            d="M 200 -100 C 200 500, 1000 500, 1000 -100" 
+            stroke="url(#purple_horseshoe_grad_about)" 
+            strokeWidth="180" 
+            strokeLinecap="round" 
+          />
+          <defs>
+            <linearGradient id="purple_horseshoe_grad_about" x1="200" y1="-100" x2="1000" y2="700" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.7" />
+              <stop offset="50%" stopColor="#7c3aed" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#4c1d95" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
-
-      <div className="absolute -top-[280px] left-1/2 -translate-x-1/2 w-[750px] h-[750px] rounded-full border-[90px] border-purple-500/20 blur-[25px] pointer-events-none z-0" />
-
-      <div className="absolute top-[300px] left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-violet-400/12 blur-[120px] pointer-events-none z-0" />
 
 
       {/* --- HERO TEXT CONTENT --- */}

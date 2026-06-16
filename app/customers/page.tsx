@@ -1,4 +1,6 @@
-import React from 'react';
+"use client";
+
+import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 
@@ -90,21 +92,86 @@ const logos = [
   { name: 'ㄑknowles', className: 'font-semibold text-2xl tracking-tight' },
 ];
 
+function FilterDropdown({ label, options }: { label: string, options: string[] }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center justify-between gap-6 bg-gray-100 hover:bg-gray-200 text-gray-700 text-[14px] font-medium py-3 px-5 rounded-lg transition-colors duration-200"
+      >
+        <span>{selected || label}</span>
+        <ChevronDown className={`w-4 h-4 text-gray-400 stroke-[2.5] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+      
+      {isOpen && (
+        <div className="absolute top-full left-0 mt-2 w-56 bg-white border border-gray-100 rounded-lg shadow-xl z-50 py-2">
+          <button 
+            onClick={() => { setSelected(null); setIsOpen(false); }}
+            className={`w-full text-left px-4 py-2.5 text-sm hover:bg-purple-50 transition-colors ${!selected ? 'font-semibold text-[#7C3AED]' : 'text-gray-700'}`}
+          >
+            All {label}
+          </button>
+          {options.map((option) => (
+            <button
+              key={option}
+              onClick={() => { setSelected(option); setIsOpen(false); }}
+              className={`w-full text-left px-4 py-2.5 text-sm hover:bg-purple-50 transition-colors ${selected === option ? 'font-semibold text-[#7C3AED]' : 'text-gray-700'}`}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function CustomerPage() {
   return (
     <div className="min-h-screen bg-white text-[#0f0a1e] font-sans selection:bg-purple-600 selection:text-white">
       
       {/* --- HERO / HEADER SECTION --- */}
-      <section className="relative overflow-hidden px-3 pt-36 pb-16 sm:px-6 lg:px-8">
-        {/* Soft Blue Gradient Top-Right Glow */}
-        <div 
-          className="absolute top-0 right-0 h-[500px] w-[700px] pointer-events-none opacity-40 mix-blend-multiply blur-[120px] transition-all duration-1000"
-          style={{
-            background: 'radial-gradient(circle at top right, rgba(124, 58, 237, 0.4), rgba(167, 139, 250, 0.2), transparent 70%)'
-          }}
-        />
+      <section className="relative overflow-hidden pt-36 pb-16">
+        {/* Purple Horseshoe Gradient Background */}
+        <div className="absolute top-0 right-0 w-full h-[600px] max-w-[900px] pointer-events-none overflow-hidden z-0">
+          <svg 
+            className="absolute -top-32 -right-32 w-full h-full opacity-70 blur-[80px]" 
+            viewBox="0 0 800 800" 
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+          >
+            <path 
+              d="M 900 -100 C 200 -100, -100 700, 900 800" 
+              stroke="url(#purple_horseshoe_grad)" 
+              strokeWidth="250" 
+              strokeLinecap="round" 
+            />
+            <defs>
+              <linearGradient id="purple_horseshoe_grad" x1="900" y1="-100" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#e9d5ff" stopOpacity="0.8" />
+                <stop offset="40%" stopColor="#7c3aed" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#4c1d95" stopOpacity="1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
 
-        <div className="relative z-10 pl-0 sm:pl-0 lg:pl-0">
+        <div className="relative z-10 px-2 sm:px-4 lg:px-6 w-full">
           <span className="text-[12px] font-bold tracking-[0.18em] text-[#7C3AED] uppercase block mb-6">
             OUR CUSTOMERS
           </span>
@@ -135,48 +202,54 @@ export default function CustomerPage() {
         </div>
       </section>
 
-      <section className="px-3 pb-32 sm:px-6 lg:px-8">
-        <div className="w-full">
+      <section className="pb-32">
+        <div className="w-full px-2 sm:px-4 lg:px-6">
           
-          <div className="flex flex-wrap items-center gap-4 mb-16">
-            <button className="flex items-center justify-between gap-6 bg-gray-100 hover:bg-gray-200 text-gray-700 text-[14px] font-medium py-3 px-5 rounded-lg transition-colors duration-200">
-              <span>Industry</span>
-              <ChevronDown className="w-4 h-4 text-gray-400 stroke-[2.5]" />
-            </button>
-            <button className="flex items-center justify-between gap-6 bg-gray-100 hover:bg-gray-200 text-gray-700 text-[14px] font-medium py-3 px-5 rounded-lg transition-colors duration-200">
-              <span>Services</span>
-              <ChevronDown className="w-4 h-4 text-gray-400 stroke-[2.5]" />
-            </button>
+          <div className="flex flex-wrap items-center gap-4 mb-16 relative z-30">
+            <FilterDropdown 
+              label="Industry" 
+              options={["Technology", "Finance", "Healthcare", "Manufacturing", "Retail", "Logistics", "Media", "Legal Services", "Fintech"]} 
+            />
+            <FilterDropdown 
+              label="Services" 
+              options={["AI Agents", "GenAI Consulting", "Data Science", "Cloud Infrastructure", "Custom Software", "Cybersecurity"]} 
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-10 gap-y-14 relative z-10">
             {customerStories.map((item) => (
-              <article key={item.id} className="group cursor-pointer flex flex-col">
+              <article key={item.id} className="group cursor-pointer relative h-[500px] sm:h-[550px] lg:h-[600px] w-full overflow-hidden rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-2xl transition-all duration-500 bg-white border border-gray-100">
                 
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-100 rounded-lg shadow-lg mb-6">
+                {/* Image Layer */}
+                <div className="absolute top-0 left-0 w-full h-[60%] group-hover:h-full transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] z-0">
                   <Image
                     src={item.imageUrl}
                     alt={item.title}
                     fill
                     sizes="(max-w-768px) 100vw, 50vw"
                     priority={item.id === '1'}
-                    className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
+                  {/* Dark overlay for hover state */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1e]/95 via-[#0f0a1e]/60 to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
                 </div>
 
-                <div className="flex items-center justify-between w-full mb-4">
-                  <span className="text-[16px] font-semibold text-gray-900 tracking-tight">
-                    {item.logoText}
-                  </span>
-                  
-                  <span className="text-[12px] font-bold tracking-wider text-gray-600 border border-gray-300 rounded-full px-3.5 py-1.5 bg-white">
-                    {item.category}
-                  </span>
-                </div>
+                {/* Content Layer */}
+                <div className="absolute bottom-0 left-0 w-full h-[40%] bg-white group-hover:bg-transparent transition-colors duration-500 z-20 flex flex-col justify-center px-6 sm:px-8 border-t border-gray-100 group-hover:border-transparent">
+                  <div className="flex items-center justify-between w-full mb-4">
+                    <span className="text-[17px] font-bold text-gray-900 tracking-tight group-hover:text-white transition-colors duration-500 drop-shadow-sm">
+                      {item.logoText}
+                    </span>
+                    
+                    <span className="text-[11px] font-bold tracking-wider text-gray-700 border border-gray-200 rounded-full px-3 py-1.5 bg-white group-hover:border-transparent group-hover:text-gray-900 transition-colors duration-500 drop-shadow-sm">
+                      {item.category}
+                    </span>
+                  </div>
 
-                <h3 className="text-[26px] sm:text-[32px] font-bold text-[#0f0a1e] leading-[1.2] tracking-tight group-hover:text-[#7C3AED] transition-colors duration-200">
-                  {item.title}
-                </h3>
+                  <h3 className="text-[20px] sm:text-[24px] lg:text-[26px] font-bold text-[#0f0a1e] leading-[1.3] tracking-tight group-hover:text-white transition-colors duration-500 line-clamp-3 drop-shadow-sm">
+                    {item.title}
+                  </h3>
+                </div>
                 
               </article>
             ))}

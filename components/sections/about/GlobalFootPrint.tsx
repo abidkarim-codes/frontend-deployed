@@ -18,9 +18,9 @@ const LOCATIONS_DATA: LocationItem[] = [
     country: 'United States',
     isHQ: true,
     description: 'Client partnerships, strategy, and leadership presence',
-    image: '/images/footprint-us.jpg',
+    image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80&fit=crop',
     flagSvg: (
-      <svg className="w-6 h-4" viewBox="0 0 20 12" fill="none">
+      <svg className="w-8 h-[22px]" viewBox="0 0 20 12" fill="none">
         <rect width="20" height="12" fill="#B22234" />
         <rect width="20" height="0.9" y="0.9" fill="#fff" />
         <rect width="20" height="0.9" y="2.7" fill="#fff" />
@@ -36,9 +36,9 @@ const LOCATIONS_DATA: LocationItem[] = [
     id: 2,
     country: 'Portugal',
     description: 'European delivery and engineering hub',
-    image: '/images/footprint-portugal.jpg',
+    image: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80&fit=crop',
     flagSvg: (
-      <svg className="w-6 h-4" viewBox="0 0 20 12" fill="none">
+      <svg className="w-8 h-[22px]" viewBox="0 0 20 12" fill="none">
         <rect width="8" height="12" fill="#006600" />
         <rect x="8" width="12" height="12" fill="#FF0000" />
         <circle cx="8" cy="6" r="2" fill="#FFFF00" />
@@ -49,9 +49,9 @@ const LOCATIONS_DATA: LocationItem[] = [
     id: 3,
     country: 'Saudi Arabia',
     description: 'Regional presence supporting Middle East clients',
-    image: '/images/footprint-saudi.jpg',
+    image: 'https://images.unsplash.com/photo-1586724236152-409191d9047b?w=800&q=80&fit=crop',
     flagSvg: (
-      <svg className="w-6 h-4" viewBox="0 0 20 12" fill="none">
+      <svg className="w-8 h-[22px]" viewBox="0 0 20 12" fill="none">
         <rect width="20" height="12" fill="#006C35" />
         <path d="M4 8h12M6 5s3-1 4 0" stroke="#fff" strokeWidth="0.7" />
       </svg>
@@ -74,8 +74,8 @@ export default function GlobalFootprint() {
   };
 
   return (
-    <section className="w-full bg-white py-24 px-6 md:px-12 lg:px-8 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full bg-white py-24 px-4 sm:px-8 lg:px-12 overflow-hidden">
+      <div className="w-full max-w-[1600px] mx-auto">
         
         {/* --- TOP ROW: HEADER + CONTROLS --- */}
         <div className="flex items-end justify-between mb-12">
@@ -125,6 +125,7 @@ export default function GlobalFootprint() {
                   fill
                   sizes="(max-w-7xl) 33vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  unoptimized
                 />
                 
                 {/* Floating Flag Patch */}
@@ -134,19 +135,19 @@ export default function GlobalFootprint() {
               </div>
 
               {/* Location Label Meta */}
-              <div className="flex items-center mb-2">
-                <h3 className="text-base font-bold text-gray-950 tracking-tight">
+              <div className="flex items-center mb-2.5">
+                <h3 className="text-lg font-bold text-gray-950 tracking-tight">
                   {location.country}
                 </h3>
                 {location.isHQ && (
-                  <span className="ml-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-purple-100 text-purple-700 uppercase">
+                  <span className="ml-3 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider bg-blue-100 text-blue-500 uppercase">
                     HQ
                   </span>
                 )}
               </div>
 
               {/* Context Summary */}
-              <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed max-w-[90%]">
+              <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed max-w-[90%]">
                 {location.description}
               </p>
             </div>

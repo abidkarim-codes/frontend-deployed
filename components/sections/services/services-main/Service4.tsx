@@ -121,7 +121,7 @@ export default function OptimizationQuality() {
                 </span>
               </div>
 
-              <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-in-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:pt-3 pl-7">
+              <div className="grid grid-rows-[1fr] opacity-100 pt-2 md:grid-rows-[0fr] md:opacity-0 md:pt-0 transition-all duration-300 ease-in-out md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100 md:group-hover:pt-3 pl-7">
                 <div className="overflow-hidden min-h-0">
                   <p className="text-sm md:text-base text-gray-500 leading-relaxed max-w-2xl font-normal">
                     {service.description}

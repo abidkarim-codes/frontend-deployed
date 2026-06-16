@@ -22,7 +22,7 @@ const logos = [
 export default function CompanyStory() {
   return (
     <section
-      className="relative w-full flex flex-col overflow-hidden bg-[#0a1a3a]"
+      className="relative w-full flex flex-col overflow-hidden bg-[#0f0a1e]"
       style={{ minHeight: '100vh' }}
     >
 
@@ -37,7 +37,7 @@ export default function CompanyStory() {
           sizes="100vw"
           unoptimized
         />
-        <div className="absolute inset-0" style={{ background: 'rgba(8,22,60,0.62)' }} />
+        <div className="absolute inset-0" style={{ background: 'rgba(15, 10, 30, 0.75)' }} />
       </div>
 
       {/* ── Cards area ── */}
@@ -52,7 +52,7 @@ export default function CompanyStory() {
               top: 80,
               width: '43%',
               height: 520,
-              background: '#1a55d4',
+              background: '#7C3AED',
               padding: '44px 40px',
               zIndex: 2,
             }}
@@ -63,7 +63,7 @@ export default function CompanyStory() {
                 fontWeight: 600,
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
-                color: 'rgba(200,220,255,0.7)',
+                color: 'rgba(233, 213, 255, 0.8)',
                 marginBottom: 20,
               }}>
                 OUR MISSION
@@ -84,7 +84,7 @@ export default function CompanyStory() {
               fontSize: 15,
               fontWeight: 300,
               lineHeight: 1.8,
-              color: 'rgba(220,235,255,0.85)',
+              color: 'rgba(233, 213, 255, 0.9)',
               margin: 0,
               textAlign: 'center',
             }}>
@@ -102,7 +102,7 @@ export default function CompanyStory() {
               top: 0,
               width: '51%',
               height: 550,
-              background: 'rgba(180,200,230,0.18)',
+              background: 'rgba(124, 58, 237, 0.15)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
               border: '1px solid rgba(255,255,255,0.12)',
@@ -116,7 +116,7 @@ export default function CompanyStory() {
                 fontWeight: 600,
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
-                color: 'rgba(200,225,255,0.65)',
+                color: 'rgba(233, 213, 255, 0.8)',
                 marginBottom: 16,
                 textAlign: 'right',
               }}>
@@ -138,7 +138,7 @@ export default function CompanyStory() {
               fontSize: 15,
               fontWeight: 300,
               lineHeight: 1.8,
-              color: 'rgba(215,230,255,0.80)',
+              color: 'rgba(233, 213, 255, 0.9)',
               margin: 0,
               textAlign: 'right',
             }}>
@@ -159,7 +159,7 @@ export default function CompanyStory() {
           fontWeight: 700,
           letterSpacing: '0.35em',
           textTransform: 'uppercase',
-          color: 'rgba(180,210,255,0.6)',
+          color: 'rgba(233, 213, 255, 0.7)',
           marginBottom: 28,
         }}>
           TRUSTED BY HUNDREDS
@@ -184,7 +184,7 @@ export default function CompanyStory() {
                   fontSize: 20,
                   fontWeight: 700,
                   letterSpacing: '0.04em',
-                  color: 'rgba(210,230,255,0.65)',
+                  color: 'rgba(233, 213, 255, 0.8)',
                   whiteSpace: 'nowrap',
                   display: 'flex',
                   alignItems: 'center',
@@ -195,7 +195,7 @@ export default function CompanyStory() {
                   width: 7,
                   height: 7,
                   borderRadius: '50%',
-                  background: 'rgba(180,210,255,0.35)',
+                  background: 'rgba(196, 181, 253, 0.6)',
                   display: 'inline-block',
                   flexShrink: 0,
                 }} />

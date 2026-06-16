@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Tag {
@@ -142,7 +142,94 @@ const IMG_WIDTH = 260;   // px — preview image column width
 
 function CaseStudyCard({ item }: { item: CaseStudy }) {
   const [hovered, setHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  /* ── MOBILE LAYOUT ── */
+  if (isMobile) {
+    return (
+      <div
+        style={{ width: "90vw", minWidth: "90vw", maxWidth: "90vw" }}
+        className="border border-gray-200 rounded-xl flex flex-col bg-white snap-center flex-shrink-0 overflow-hidden cursor-pointer shadow-sm"
+      >
+        {/* Top section: title, tags, logo */}
+        <div className="flex flex-col p-6 sm:p-7 gap-5">
+          <h3 className="text-[21px] sm:text-[24px] font-semibold text-gray-900 leading-snug">
+            {item.title}
+          </h3>
+
+          <div className="flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <span
+                key={tag.label}
+                className={`text-[15px] font-medium px-4 py-1.5 rounded-full border ${
+                  tag.highlighted
+                    ? "bg-purple-50 text-[#5B21B6] border-purple-200"
+                    : "bg-white text-gray-700 border-gray-300"
+                }`}
+              >
+                {tag.label}
+              </span>
+            ))}
+          </div>
+
+          {/* Logo */}
+          <div className="h-10 flex items-center">
+            {item.logoText ? (
+              <span className="text-xl font-bold tracking-tight text-gray-900">
+                {item.logoText}
+              </span>
+            ) : item.logoImg ? (
+              <LogoImage
+                src={item.logoImg}
+                alt={item.logoAlt}
+                fallback={item.logoFallback}
+              />
+            ) : null}
+          </div>
+        </div>
+
+        {/* Divider + Quote section */}
+        <div className="border-t border-gray-200 px-6 sm:px-7 py-5 sm:py-6 flex flex-col gap-3">
+          <p className="text-[16px] text-gray-600 leading-relaxed line-clamp-3">
+            &ldquo;{item.quote}&rdquo;
+          </p>
+
+          {item.authorName && (
+            <p className="text-[16px] font-semibold text-gray-900 leading-tight">
+              {item.authorName}
+            </p>
+          )}
+          <p className="text-[15px] text-gray-500 leading-tight">
+            {item.authorTitle}
+          </p>
+
+          {/* Author photo — large, at the bottom */}
+          {item.hasPhoto && item.photoUrl ? (
+            <div className="w-36 h-40 rounded-lg overflow-hidden mt-2 bg-purple-50">
+              <img
+                src={item.photoUrl}
+                alt={item.authorName ?? "Author"}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ) : (
+            <div className="w-36 h-40 rounded-lg overflow-hidden mt-2 bg-purple-50 flex items-center justify-center">
+              <PlaceholderAvatar />
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  /* ── DESKTOP LAYOUT (unchanged) ── */
   return (
     <div
       onMouseEnter={() => setHovered(true)}
@@ -158,7 +245,7 @@ function CaseStudyCard({ item }: { item: CaseStudy }) {
       <div className="flex flex-1 overflow-hidden">
         {/* Left: always-visible content */}
         <div className="flex flex-col p-10 flex-1 min-w-0">
-          <h3 className="text-2xl font-semibold text-gray-900 leading-snug mb-6">
+          <h3 className="text-3xl font-semibold text-gray-900 leading-snug mb-6">
             {item.title}
           </h3>
 
@@ -166,7 +253,7 @@ function CaseStudyCard({ item }: { item: CaseStudy }) {
             {item.tags.map((tag) => (
               <span
                 key={tag.label}
-                className={`text-sm font-medium px-4 py-1.5 rounded-full border ${
+                className={`text-[15px] font-medium px-4 py-1.5 rounded-full border ${
                   tag.highlighted
                     ? "bg-purple-50 text-[#5B21B6] border-purple-200"
                     : "bg-white text-gray-700 border-gray-300"
@@ -247,15 +334,15 @@ function CaseStudyCard({ item }: { item: CaseStudy }) {
 
           {/* Quote + Author */}
           <div className="flex-1 min-w-0">
-            <p className="text-base text-gray-600 leading-relaxed mb-3">
+            <p className="text-[18px] text-gray-600 leading-relaxed mb-3">
               &ldquo;{item.quote}&rdquo;
             </p>
             {item.authorName && (
-              <p className="text-[15px] font-semibold text-gray-900 leading-tight">
+              <p className="text-[16px] font-semibold text-gray-900 leading-tight">
                 {item.authorName}
               </p>
             )}
-            <p className="text-[15px] text-gray-500 leading-tight">
+            <p className="text-[16px] text-gray-500 leading-tight">
               {item.authorTitle}
             </p>
           </div>
@@ -277,38 +364,40 @@ export default function CaseStudies() {
 
   return (
     <section id="case-studies" className="py-20 bg-white overflow-hidden">
-      {/* Header */}
-      <div className="flex justify-between items-center mb-12 px-10 lg:px-16">
-        <h2 className="text-5xl font-extrabold text-gray-900 tracking-tight">
-          Real-world impact of AI agents
-        </h2>
-        <div className="flex items-center gap-3 flex-shrink-0 ml-8">
-          <button className="px-5 py-2.5 border border-gray-300 rounded-md text-base font-medium text-gray-900 bg-white hover:bg-gray-50 whitespace-nowrap cursor-pointer">
-            All case studies
-          </button>
-          <button
-            onClick={() => scroll("left")}
-            className="w-11 h-11 flex items-center justify-center border border-gray-300 rounded-md bg-white hover:bg-gray-50 cursor-pointer"
-          >
-            <ChevronLeft size={22} className="text-gray-600" />
-          </button>
-          <button
-            onClick={() => scroll("right")}
-            className="w-11 h-11 flex items-center justify-center border border-gray-300 rounded-md bg-white hover:bg-gray-50 cursor-pointer"
-          >
-            <ChevronRight size={22} className="text-gray-600" />
-          </button>
+      <div className="max-w-[1600px] mx-auto w-full">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-12 px-5 sm:px-10 lg:px-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight">
+            Real-world impact of AI agents
+          </h2>
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <button className="px-5 py-2.5 border border-gray-300 rounded-md text-base font-medium text-gray-900 bg-white hover:bg-gray-50 whitespace-nowrap cursor-pointer">
+              All case studies
+            </button>
+            <button
+              onClick={() => scroll("left")}
+              className="w-11 h-11 flex items-center justify-center border border-gray-300 rounded-md bg-white hover:bg-gray-50 cursor-pointer"
+            >
+              <ChevronLeft size={22} className="text-gray-600" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              className="w-11 h-11 flex items-center justify-center border border-gray-300 rounded-md bg-white hover:bg-gray-50 cursor-pointer"
+            >
+              <ChevronRight size={22} className="text-gray-600" />
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Scrollable cards */}
-      <div
-        ref={scrollRef}
-        className="flex gap-6 overflow-x-auto pb-4 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pl-10 lg:pl-16 pr-10 lg:pr-16"
-      >
-        {caseStudies.map((item, i) => (
-          <CaseStudyCard key={i} item={item} />
-        ))}
+        {/* Scrollable cards */}
+        <div
+          ref={scrollRef}
+          className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-[5vw] sm:px-10 lg:px-16"
+        >
+          {caseStudies.map((item, i) => (
+            <CaseStudyCard key={i} item={item} />
+          ))}
+        </div>
       </div>
     </section>
   );
